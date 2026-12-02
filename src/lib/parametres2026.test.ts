@@ -27,10 +27,15 @@ describe('validité des paramètres', () => {
   });
 
   it('repère les paramètres périmés à une date donnée', () => {
-    expect(P.parametresPerimes('2026-11-30')).toEqual([]);
-    expect(P.parametresPerimes('2026-12-01').flatMap((v) => v.constantes)).toEqual([
+    expect(P.parametresPerimes('2026-12-31')).toEqual([]);
+    // On 1 January the 2026 texts lapse, but the point value, revalued every
+    // 1 November, holds until the next revaluation.
+    const apres = P.parametresPerimes('2027-01-01').flatMap((v) => v.constantes);
+    expect(apres).toContain('PASS');
+    expect(apres).not.toContain('VALEUR_POINT_AGIRC_ARRCO');
+    expect(P.parametresPerimes('2027-11-01').flatMap((v) => v.constantes)).toContain(
       'VALEUR_POINT_AGIRC_ARRCO',
-    ]);
+    );
     // A convention never goes stale.
     expect(
       P.parametresPerimes('2100-01-01').flatMap((v) => v.constantes),
