@@ -35,6 +35,8 @@ jobs:
       - name: Tester la validité des paramètres
         id: tests
         continue-on-error: true
+        env:
+          CHECK_PARAMETRES_EXPIRATION: '1'
         run: npx vitest run src/lib/parametres2026.test.ts 2>&1 | tee resultat.txt; exit "${PIPESTATUS[0]}"
 
       - name: Ouvrir ou mettre à jour l'issue

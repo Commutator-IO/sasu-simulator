@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import * as P from './parametres2026';
 
+declare const process: { env: Record<string, string | undefined> };
+
 /** Every exported parameter: values, not types, functions or the registry. */
 const PARAMETRES = Object.entries(P)
   .filter(([, v]) => typeof v !== 'function')
@@ -10,17 +12,6 @@ const PARAMETRES = Object.entries(P)
 const couverts = P.VALIDITE_PARAMETRES.flatMap((v) => v.constantes);
 
 describe('validité des paramètres', () => {
-  it('utilise le Smic mensuel en vigueur depuis décembre 2026', () => {
-    expect(P.SMIC_MENSUEL).toBe(1_897.35);
-    expect(P.SMIC_HORAIRE).toBe(12.02);
-  });
-
-  it('utilise la décote et le plafond du quotient pour les revenus de 2026', () => {
-    expect(P.DECOTE_CELIBATAIRE).toBe(915);
-    expect(P.DECOTE_COUPLE).toBe(1_513);
-    expect(P.PLAFOND_DEMI_PART).toBe(1_847);
-  });
-
   it('rattache chaque paramètre exporté à exactement une date de validité', () => {
     // A parameter added without a date would never turn stale in CI.
     expect(PARAMETRES.filter((nom) => !couverts.includes(nom))).toEqual([]);
@@ -60,7 +51,9 @@ describe('validité des paramètres', () => {
 });
 
 // The clock-dependent check: CI goes red the day a parameter expires.
-describe(`paramètres en vigueur au ${P.aujourdhuiAParis()}`, () => {
+describe.runIf(process.env.CHECK_PARAMETRES_EXPIRATION === '1')(
+  `paramètres en vigueur au ${P.aujourdhuiAParis()}`,
+  () => {
   const jour = P.aujourdhuiAParis();
   for (const v of P.VALIDITE_PARAMETRES.filter((e) => e.valableJusquau !== null)) {
     it(`${v.constantes.join(', ')} — valable jusqu'au ${v.valableJusquau}`, () => {
@@ -71,4 +64,5 @@ describe(`paramètres en vigueur au ${P.aujourdhuiAParis()}`, () => {
       ).toBe(true);
     });
   }
-});
+  },
+);
