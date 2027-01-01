@@ -24,11 +24,11 @@ const SOURCES = [
     hote: 'agirc-arrco.fr',
   },
   {
-    titre: "Barème de l'impôt sur le revenu 2026",
+    titre: "Barème de l'impôt sur les revenus 2026",
     detail:
-      'Revenus 2025, tranches revalorisées de 0,9 % par la loi de finances du 19 février 2026 : 0 %, 11 %, 30 %, 41 % et 45 %.',
-    url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419',
-    hote: 'service-public.gouv.fr',
+      'Revenus 2026, tranches revalorisées de 2,2 % par la loi de finances du 30 décembre 2026 : 0 %, 11 %, 30 %, 41 % et 45 %.',
+    url: 'https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte',
+    hote: 'legifrance.gouv.fr',
   },
   {
     titre: "Taux d'impôt sur les sociétés",

@@ -68,15 +68,15 @@ describe('impôt sur les sociétés', () => {
 
 describe('barème de l’impôt sur le revenu', () => {
   it('exonère la première tranche puis cumule les suivantes', () => {
-    expect(baremeIR(11_600)).toBe(0);
-    expect(baremeIR(20_000)).toBeCloseTo((20_000 - 11_600) * 0.11, 2);
+    expect(baremeIR(11_855)).toBe(0);
+    expect(baremeIR(20_000)).toBeCloseTo((20_000 - 11_855) * 0.11, 2);
     const attendu =
-      (29_579 - 11_600) * 0.11 + (84_577 - 29_579) * 0.3 + (100_000 - 84_577) * 0.41;
+      (30_230 - 11_855) * 0.11 + (86_438 - 30_230) * 0.3 + (100_000 - 86_438) * 0.41;
     expect(baremeIR(100_000)).toBeCloseTo(attendu, 2);
   });
 
   it('applique la décote aux impôts faibles', () => {
-    // €15,000 for one share: gross tax €374, rebate 897 − 45.25% × 374.
+    // €15,000 for one share: apply the rebate to gross tax.
     const brut = baremeIR(15_000);
     const decote = P.DECOTE_CELIBATAIRE - P.DECOTE_TAUX * brut;
     expect(calculerIR(15_000, 1, false)).toBeCloseTo(Math.max(0, brut - decote), 2);
@@ -84,7 +84,7 @@ describe('barème de l’impôt sur le revenu', () => {
 
   it('plafonne l’avantage du quotient familial, sauf pour le quotient conjugal', () => {
     // A single parent with two children (2 shares): the benefit of the two
-    // extra half-shares cannot exceed 2 × €1,807.
+    // extra half-shares cannot exceed 2 × €1,847.
     const impot = calculerIR(120_000, 2, false);
     const sansEnfants = calculerIR(120_000, 1, false);
     expect(sansEnfants - impot).toBeCloseTo(2 * P.PLAFOND_DEMI_PART, 2);
@@ -504,10 +504,10 @@ describe('salaire perçu chez un autre employeur', () => {
     );
     expect(r.effetPlafondExterne).toBeCloseTo(150.86, 2);
 
-    // Before the split, each employer applied a full ceiling and the simulator
-    // showed €74,104 of take-home: €194 too little.
-    expect(r.netEnPoche).toBeCloseTo(74_298.82, 2);
-    expect(r.netEnPoche - 74_104.36).toBeCloseTo(194.46, 2);
+    // The 2027 scale for 2026 income reduces this case's tax by €93.
+    // The pre-split baseline of €74,104.36 changes by the same amount.
+    expect(r.netEnPoche).toBeCloseTo(74_391.82, 2);
+    expect(r.netEnPoche - (74_104.36 + 93)).toBeCloseTo(194.46, 2);
   });
 
   it('ne change rien quand il est nul', () => {

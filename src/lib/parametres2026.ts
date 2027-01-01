@@ -8,7 +8,7 @@
  *    not eligible for — see `RGDU_APPLICABLE_AU_PRESIDENT` below)
  *  - Agirc-Arrco 2026: T1 7.87%, T2 21.59%, CEG 2.15%/2.70%, CET 0.35%,
  *    split 60% employer / 40% employee
- *  - 2026 income tax brackets (2025 income), Finance Act of 19/02/2026
+ *  - Income tax brackets for 2026 income, Finance Act of 30/12/2026
  *  - Corporate tax: 15% up to €42,500 then 25%
  *  - Flat tax: 12.8% income tax + 18.6% social levies, i.e. 31.4% since the
  *    2026 Social Security Financing Act (law 2025-1403 of 30/12/2025, art. 12)
@@ -31,11 +31,10 @@ export const PMSS = 4_005;
  */
 export const SMIC_HORAIRE = 12.02;
 /**
- * Gross monthly minimum wage (35 h/week) in force today: €1,867.02 since
- * 1 June 2026 (order of 22/05/2026), up from €1,823.03. Only used to suggest a
- * salary level.
+ * Gross monthly minimum wage (35 h/week) in force since 1 December 2026
+ * (decree 2026-1082 of 25/11/2026). Only used to suggest a salary level.
  */
-export const SMIC_MENSUEL = 1_867.02;
+export const SMIC_MENSUEL = 1_897.35;
 
 // ---------------------------------------------------------------------------
 // Social contributions — SASU president (employee-equivalent status)
@@ -292,14 +291,14 @@ export const CFE_TAXE_ADDITIONNELLE_CCI = 0.0112;
 export const CFE_FRAIS_GESTION = 0.01;
 
 // ---------------------------------------------------------------------------
-// Personal income tax — 2026 brackets (2025 income)
+// Personal income tax — 2027 brackets (2026 income)
 // ---------------------------------------------------------------------------
 
 export const BAREME_IR: { plafond: number; taux: number }[] = [
-  { plafond: 11_600, taux: 0 },
-  { plafond: 29_579, taux: 0.11 },
-  { plafond: 84_577, taux: 0.3 },
-  { plafond: 181_917, taux: 0.41 },
+  { plafond: 11_855, taux: 0 },
+  { plafond: 30_230, taux: 0.11 },
+  { plafond: 86_438, taux: 0.3 },
+  { plafond: 185_919, taux: 0.41 },
   { plafond: Infinity, taux: 0.45 },
 ];
 
@@ -309,12 +308,12 @@ export const ABATTEMENT_SALAIRE_MIN = 508;
 export const ABATTEMENT_SALAIRE_MAX = 14_556;
 
 /** Low-income tax rebate: flat amount and rate. */
-export const DECOTE_CELIBATAIRE = 897;
-export const DECOTE_COUPLE = 1_483;
+export const DECOTE_CELIBATAIRE = 915;
+export const DECOTE_COUPLE = 1_513;
 export const DECOTE_TAUX = 0.4525;
 
 /** Cap on the family quotient benefit, per additional half-share. */
-export const PLAFOND_DEMI_PART = 1_807;
+export const PLAFOND_DEMI_PART = 1_847;
 
 // ---------------------------------------------------------------------------
 // Pay-as-you-earn withholding
@@ -613,7 +612,7 @@ export const VALIDITE_PARAMETRES: Validite[] = [
     valableJusquau: '2026-12-31',
     aVerifier:
       "Barème de l'impôt sur le revenu, décote, plafond du quotient familial et déduction de 10 % votés dans la loi de finances suivante.",
-    source: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419',
+    source: 'https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte',
   },
   {
     constantes: [

@@ -178,11 +178,11 @@ vérifiée sous flat tax comme au barème, avec et sans autres revenus.
 | CEG / CET | 2,15 % et 2,70 % / 0,35 % |
 | CSG-CRDS | 9,70 % sur 98,25 % du brut, abattement plafonné à 4 Pass |
 | Impôt sur les sociétés | 15 % jusqu'à 42 500 €, 25 % au-delà |
-| Barème IR | 0 / 11 / 30 / 41 / 45 % — seuils 11 600, 29 579, 84 577, 181 917 € |
+| Barème IR sur les revenus 2026 | 0 / 11 / 30 / 41 / 45 % — seuils 11 855, 30 230, 86 438, 185 919 € |
 | Flat tax (PFU) | 12,8 % + 18,6 % = **31,4 %** |
 | CSG sur capital mobilier | 10,6 %, dont 6,8 points déductibles au barème |
 | Dispense de l'acompte de 12,8 % | RFR < 50 000 € seul, < 75 000 € en couple |
-| Smic | 11,88 € de l'heure au 1ᵉʳ janvier 2026 |
+| Smic | 12,02 € de l'heure au 1ᵉʳ janvier 2026 ; 1 897,35 € par mois depuis décembre |
 
 Le président de SASU est un assimilé salarié **sans assurance chômage** et,
 n'étant pas titulaire d'un contrat de travail, il est exclu de la réduction

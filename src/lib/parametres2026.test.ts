@@ -10,6 +10,17 @@ const PARAMETRES = Object.entries(P)
 const couverts = P.VALIDITE_PARAMETRES.flatMap((v) => v.constantes);
 
 describe('validité des paramètres', () => {
+  it('utilise le Smic mensuel en vigueur depuis décembre 2026', () => {
+    expect(P.SMIC_MENSUEL).toBe(1_897.35);
+    expect(P.SMIC_HORAIRE).toBe(12.02);
+  });
+
+  it('utilise la décote et le plafond du quotient pour les revenus de 2026', () => {
+    expect(P.DECOTE_CELIBATAIRE).toBe(915);
+    expect(P.DECOTE_COUPLE).toBe(1_513);
+    expect(P.PLAFOND_DEMI_PART).toBe(1_847);
+  });
+
   it('rattache chaque paramètre exporté à exactement une date de validité', () => {
     // A parameter added without a date would never turn stale in CI.
     expect(PARAMETRES.filter((nom) => !couverts.includes(nom))).toEqual([]);
