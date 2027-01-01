@@ -4,8 +4,9 @@ name: Veille des paramètres fiscaux
 # quiet month would let a stale rate sit on the site with CI still green. Every
 # morning this runs the validity tests of src/lib/parametres2026.ts and, if one
 # fails, opens (or updates) an issue naming the parameter and the text to
-# re-read. The deploy workflow runs the same tests, so the next push also fails
-# until the parameter is checked.
+# re-read. Expiry checks are opt-in through CHECK_PARAMETRES_EXPIRATION=1 so
+# the deploy workflow can still build while this dedicated workflow performs
+# the daily parameter review.
 #
 # Requires: Settings > Actions > General > Workflow permissions allowing issues
 # to be written (granted below through `permissions`).

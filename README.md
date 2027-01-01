@@ -178,11 +178,11 @@ vérifiée sous flat tax comme au barème, avec et sans autres revenus.
 | CEG / CET | 2,15 % et 2,70 % / 0,35 % |
 | CSG-CRDS | 9,70 % sur 98,25 % du brut, abattement plafonné à 4 Pass |
 | Impôt sur les sociétés | 15 % jusqu'à 42 500 €, 25 % au-delà |
-| Barème IR sur les revenus 2026 | 0 / 11 / 30 / 41 / 45 % — seuils 11 855, 30 230, 86 438, 185 919 € |
+| Barème IR | 0 / 11 / 30 / 41 / 45 % — seuils 11 600, 29 579, 84 577, 181 917 € |
 | Flat tax (PFU) | 12,8 % + 18,6 % = **31,4 %** |
 | CSG sur capital mobilier | 10,6 %, dont 6,8 points déductibles au barème |
 | Dispense de l'acompte de 12,8 % | RFR < 50 000 € seul, < 75 000 € en couple |
-| Smic | 12,02 € de l'heure au 1ᵉʳ janvier 2026 ; 1 897,35 € par mois depuis décembre |
+| Smic | 11,88 € de l'heure au 1ᵉʳ janvier 2026 |
 
 Le président de SASU est un assimilé salarié **sans assurance chômage** et,
 n'étant pas titulaire d'un contrat de travail, il est exclu de la réduction
@@ -197,12 +197,15 @@ commentaire dans `parametres2026.ts`.
 
 Chaque paramètre de [src/lib/parametres2026.ts](src/lib/parametres2026.ts)
 appartient à une entrée de `VALIDITE_PARAMETRES`, avec une date de validité, le
-texte à relire et sa source. Les tests échouent dès qu'une date est dépassée,
-et un paramètre ajouté sans date fait lui aussi échouer la suite.
+texte à relire et sa source. Un paramètre ajouté sans date fait échouer la
+suite.
 
 - **Chaque matin**, le workflow `Veille des paramètres fiscaux` lance ces tests
+  avec `CHECK_PARAMETRES_EXPIRATION=1`
   et ouvre une issue « Paramètres fiscaux périmés » qui nomme le paramètre et
-  le texte à relire. Le déploiement échoue aussi tant que rien n'est corrigé.
+  le texte à relire. Les tests horodatés restent opt-in hors de ce workflow,
+  afin que l'échec d'un paramètre périmé n'empêche pas un déploiement sans
+  mise à jour vérifiée.
 - **Sur le site**, le badge « Barèmes à jour » devient « en cours de mise à
   jour » dès qu'un paramètre est périmé.
 - **La passe annuelle** : en novembre, la valeur du point Agirc-Arrco ; en

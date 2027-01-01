@@ -50,7 +50,7 @@ describe('validité des paramètres', () => {
   });
 });
 
-// The clock-dependent check: CI goes red the day a parameter expires.
+// The clock-dependent check runs only in the dedicated parameter-watch workflow.
 describe.runIf(process.env.CHECK_PARAMETRES_EXPIRATION === '1')(
   `paramètres en vigueur au ${P.aujourdhuiAParis()}`,
   () => {
