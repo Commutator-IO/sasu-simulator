@@ -6,7 +6,7 @@ const SOURCES = [
   {
     titre: 'Plafond de la sécurité sociale 2027',
     detail: `Pass ${eur(P.PASS)} par an, ${eur(P.PMSS)} par mois.`,
-    url: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds.html',
+    url: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html',
     hote: 'urssaf.fr',
   },
   {

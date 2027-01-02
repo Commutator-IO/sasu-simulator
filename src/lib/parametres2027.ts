@@ -524,7 +524,7 @@ export const VALIDITE_PARAMETRES: Validite[] = [
     constantes: ['PASS', 'PMSS', 'CSG_ABATTEMENT_PLAFOND'],
     valableJusquau: '2027-12-31',
     aVerifier: "Plafond de la sécurité sociale de l'année suivante, fixé par arrêté en décembre.",
-    source: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds.html',
+    source: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html',
   },
   {
     constantes: ['SMIC_HORAIRE', 'SMIC_MENSUEL', 'BRUT_PAR_TRIMESTRE'],
@@ -534,10 +534,18 @@ export const VALIDITE_PARAMETRES: Validite[] = [
     source: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html',
   },
   {
-    constantes: ['RGDU_APPLICABLE_AU_PRESIDENT', 'COTISATIONS', 'AT_MP_DEFAUT'],
-    valableJusquau: '2027-03-31',
+    constantes: ['COTISATIONS'],
+    valableJusquau: '2027-12-31',
     aVerifier:
       'Taux de cotisations Urssaf et Agirc-Arrco au 1ᵉʳ janvier, après la loi de financement de la sécurité sociale.',
+    source:
+      'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html',
+  },
+  {
+    constantes: ['RGDU_APPLICABLE_AU_PRESIDENT', 'AT_MP_DEFAUT'],
+    valableJusquau: '2027-03-31',
+    aVerifier:
+      "Exclusion du mandataire social de la réduction générale, et taux accidents du travail d'une activité de bureau.",
     source:
       'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html',
   },
