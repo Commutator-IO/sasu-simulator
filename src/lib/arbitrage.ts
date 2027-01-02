@@ -1,4 +1,4 @@
-import * as P from './parametres2026';
+import * as P from './parametres2027';
 import type { Hypotheses } from './simulation';
 import type { EtatPartage } from './url';
 

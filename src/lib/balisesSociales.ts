@@ -14,7 +14,7 @@ export const IMAGE_APERCU = {
   chemin: '/apercu.png',
   largeur: 1200,
   hauteur: 630,
-  alt: 'SASU simulator — salaire ou dividendes, le bon dosage. Barèmes 2026 sourcés.',
+  alt: 'SASU simulator — salaire ou dividendes, le bon dosage. Barèmes 2027 sourcés.',
 } as const;
 
 export const NOM_DU_SITE = 'SASU simulator';

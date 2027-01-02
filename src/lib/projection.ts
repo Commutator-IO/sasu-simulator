@@ -1,4 +1,4 @@
-import * as P from './parametres2026';
+import * as P from './parametres2027';
 
 /**
  * Year-end projection of turnover and result.

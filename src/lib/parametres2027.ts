@@ -1,14 +1,14 @@
 /**
- * French tax and social security parameters applicable in 2026.
+ * French tax and social security parameters applicable in 2027.
  *
  * Sources:
- *  - PASS 2026: €48,060/year, €4,005/month (Urssaf, order of 15/12/2025)
- *  - 2026 standard rates: health 13% and family allowances 5.25% (the reduced
- *    rates were replaced on 01/01/2026 by the RGDU, which company officers are
+ *  - PASS 2027: €48,900/year, €4,075/month (order of 18/11/2026)
+ *  - 2027 standard rates: health 12.93% (decree 2026-1364) and family
+ *    allowances 5.25% (the reduced rates were replaced on 01/01/2026 by the RGDU, which company officers are
  *    not eligible for — see `RGDU_APPLICABLE_AU_PRESIDENT` below)
- *  - Agirc-Arrco 2026: T1 7.87%, T2 21.59%, CEG 2.15%/2.70%, CET 0.35%,
+ *  - Agirc-Arrco 2027: T1 7.87%, T2 21.59%, CEG 2.15%/2.70%, CET 0.35%,
  *    split 60% employer / 40% employee
- *  - 2026 income tax brackets (2025 income), Finance Act of 19/02/2026
+ *  - Income tax brackets for 2026 income, Finance Act of 30/12/2026
  *  - Corporate tax: 15% up to €42,500 then 25%
  *  - Flat tax: 12.8% income tax + 18.6% social levies, i.e. 31.4% since the
  *    2026 Social Security Financing Act (law 2025-1403 of 30/12/2025, art. 12)
@@ -16,26 +16,25 @@
  * User-facing labels stay in French: this is a French tax tool.
  */
 
-export const ANNEE = 2026;
+export const ANNEE = 2027;
 
 /** Annual social security ceiling. */
-export const PASS = 48_060;
+export const PASS = 48_900;
 /** Monthly ceiling. */
-export const PMSS = 4_005;
+export const PMSS = 4_075;
 
 /**
- * Gross hourly minimum wage as of 1 January 2026 (decree 2025-1228 of
- * 17/12/2025). Pension quarters are earned on the rate in force on
- * 1 January, so this one stays the reference for the whole year even though
- * the rate rose on 1 June.
+ * Gross hourly minimum wage as of 1 January 2027 (decree 2026-1082 of
+ * 25/11/2026, in force since 1 December). Pension quarters are earned on the rate in force on
+ * 1 January, so this one stays the reference for the whole year even if the
+ * rate rises again during it.
  */
-export const SMIC_HORAIRE = 12.02;
+export const SMIC_HORAIRE = 12.51;
 /**
- * Gross monthly minimum wage (35 h/week) in force today: €1,867.02 since
- * 1 June 2026 (order of 22/05/2026), up from €1,823.03. Only used to suggest a
- * salary level.
+ * Gross monthly minimum wage (35 h/week) in force since 1 December 2026
+ * (decree 2026-1082 of 25/11/2026). Only used to suggest a salary level.
  */
-export const SMIC_MENSUEL = 1_867.02;
+export const SMIC_MENSUEL = 1_897.35;
 
 // ---------------------------------------------------------------------------
 // Social contributions — SASU president (employee-equivalent status)
@@ -85,7 +84,7 @@ export const COTISATIONS: Cotisation[] = [
   {
     libelle: 'Maladie, maternité, invalidité, décès',
     famille: 'Sécurité sociale',
-    patronal: 13.0,
+    patronal: 12.93,
     salarial: 0,
     assiette: 'totalite',
     note: "Taux de droit commun : le président, exclu de la RGDU, ne bénéficie pas du taux réduit de 7 %.",
@@ -110,7 +109,7 @@ export const COTISATIONS: Cotisation[] = [
     patronal: 5.25,
     salarial: 0,
     assiette: 'totalite',
-    note: 'Taux de droit commun 2026.',
+    note: 'Taux de droit commun 2027.',
   },
   {
     libelle: 'Retraite complémentaire Agirc-Arrco T1',
@@ -203,7 +202,7 @@ export const CRDS = 0.5;
  * Under 50 employees the company owes no forfait social on them and no social
  * contributions (service-public.gouv.fr F2140, F2141, F2142). Placed on a
  * savings plan within 15 days, they are also exempt from income tax up to
- * €36,045 in 2026.
+ * €36,675 in 2027.
  *
  * Eligibility is the catch for a sole president: the company must employ at
  * least one employee besides its officer for them to join the PEE or
@@ -243,14 +242,14 @@ export const PLAFONNEMENT_GLOBAL_NICHES = 10_000;
 // --- Individual retirement savings (PER) -------------------------------------
 
 /**
- * Deduction ceiling for voluntary payments into an individual PER in 2026:
- * 10% of 2025 earned income net of professional expenses, at least €4,710
- * (10% of the 2025 PASS) and at most €37,680 (10% of 8 times it). Unused
+ * Deduction ceiling for voluntary payments into an individual PER in 2027:
+ * 10% of 2026 earned income net of professional expenses, at least €4,806
+ * (10% of the 2026 PASS) and at most €38,448 (10% of 8 times it). Unused
  * ceilings of earlier years add to it, which is why the figure to enter is the
  * one printed on the tax notice (service-public.gouv.fr F34982).
  */
-export const PER_PLAFOND_MINIMUM = 4_710;
-export const PER_PLAFOND_MAXIMUM = 37_680;
+export const PER_PLAFOND_MINIMUM = 4_806;
+export const PER_PLAFOND_MAXIMUM = 38_448;
 /** Share of earned income that opens next year's ceiling. */
 export const PER_TAUX_PLAFOND = 0.1;
 
@@ -267,20 +266,20 @@ export const IS_TAUX_NORMAL = 0.25;
 // ---------------------------------------------------------------------------
 
 /**
- * Minimum tax base for the CFE due in 2026, by turnover excluding VAT of year
+ * Minimum tax base for the CFE due in 2027, by turnover excluding VAT of year
  * N-2 (CGI art. 1647 D). Each commune votes its own base within the range; the
  * floor is the same in every bracket. A company working from home or from a
  * domiciliation address has next to no rental value, so this minimum base is
  * what it is taxed on (service-public.gouv.fr F23547).
  */
-export const CFE_BASE_MINIMUM_PLANCHER = 250;
+export const CFE_BASE_MINIMUM_PLANCHER = 254;
 export const CFE_TRANCHES_BASE_MINIMUM: { plafondCA: number; baseMax: number }[] = [
-  { plafondCA: 10_000, baseMax: 597 },
-  { plafondCA: 32_600, baseMax: 1_194 },
-  { plafondCA: 100_000, baseMax: 2_509 },
-  { plafondCA: 250_000, baseMax: 4_183 },
-  { plafondCA: 500_000, baseMax: 5_974 },
-  { plafondCA: Infinity, baseMax: 7_769 },
+  { plafondCA: 10_000, baseMax: 607 },
+  { plafondCA: 32_600, baseMax: 1_214 },
+  { plafondCA: 100_000, baseMax: 2_552 },
+  { plafondCA: 250_000, baseMax: 4_254 },
+  { plafondCA: 500_000, baseMax: 6_076 },
+  { plafondCA: Infinity, baseMax: 7_901 },
 ];
 /** No CFE when the reference turnover does not exceed this. */
 export const CFE_SEUIL_EXONERATION_CA = 5_000;
@@ -288,33 +287,35 @@ export const CFE_SEUIL_EXONERATION_CA = 5_000;
 export const CFE_REDUCTION_ANNEE_SUIVANT_CREATION = 0.5;
 /** Additional tax for the chambers of commerce, on the base. */
 export const CFE_TAXE_ADDITIONNELLE_CCI = 0.0112;
-/** Local tax management fee, on the CFE plus the additional tax. */
-export const CFE_FRAIS_GESTION = 0.01;
+/** Local tax management fee on the CFE itself (CGI art. 1641). */
+export const CFE_FRAIS_GESTION = 0.03;
+/** The same fee on the chambers of commerce additional tax, at a higher rate. */
+export const CFE_FRAIS_GESTION_CCI = 0.09;
 
 // ---------------------------------------------------------------------------
-// Personal income tax — 2026 brackets (2025 income)
+// Personal income tax — 2027 brackets (2026 income)
 // ---------------------------------------------------------------------------
 
 export const BAREME_IR: { plafond: number; taux: number }[] = [
-  { plafond: 11_600, taux: 0 },
-  { plafond: 29_579, taux: 0.11 },
-  { plafond: 84_577, taux: 0.3 },
-  { plafond: 181_917, taux: 0.41 },
+  { plafond: 11_855, taux: 0 },
+  { plafond: 30_230, taux: 0.11 },
+  { plafond: 86_438, taux: 0.3 },
+  { plafond: 185_919, taux: 0.41 },
   { plafond: Infinity, taux: 0.45 },
 ];
 
 /** Flat 10% deduction for professional expenses. */
 export const ABATTEMENT_SALAIRE = 0.1;
-export const ABATTEMENT_SALAIRE_MIN = 508;
-export const ABATTEMENT_SALAIRE_MAX = 14_556;
+export const ABATTEMENT_SALAIRE_MIN = 520;
+export const ABATTEMENT_SALAIRE_MAX = 14_875;
 
 /** Low-income tax rebate: flat amount and rate. */
-export const DECOTE_CELIBATAIRE = 897;
-export const DECOTE_COUPLE = 1_483;
+export const DECOTE_CELIBATAIRE = 915;
+export const DECOTE_COUPLE = 1_513;
 export const DECOTE_TAUX = 0.4525;
 
 /** Cap on the family quotient benefit, per additional half-share. */
-export const PLAFOND_DEMI_PART = 1_807;
+export const PLAFOND_DEMI_PART = 1_847;
 
 // ---------------------------------------------------------------------------
 // Pay-as-you-earn withholding
@@ -449,7 +450,11 @@ export function tjmEquivalent(resultatAvantRemuneration: number): number {
 
 /** One quarter is earned per 150 × hourly minimum wage of gross salary. */
 export const BRUT_PAR_TRIMESTRE = 150 * SMIC_HORAIRE;
-/** Agirc-Arrco 2026 reference salary (purchase price of one point). */
+/**
+ * Agirc-Arrco reference salary (purchase price of one point). The 2027 value is
+ * not set yet: it belongs to the 2027-2030 negotiation, and the 2026 value is
+ * used meanwhile.
+ */
 export const SALAIRE_REFERENCE_AGIRC_ARRCO = 20.1877;
 /**
  * Agirc-Arrco point value from 1 November 2026: the yearly pension paid per
@@ -510,29 +515,37 @@ export type Validite = {
 export const VALIDITE_PARAMETRES: Validite[] = [
   {
     constantes: ['ANNEE'],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier:
       "Passage à l'année suivante : revoir chaque paramètre de ce fichier, puis le renommer.",
     source: 'https://github.com/Commutator-IO/sasu-simulator/blob/main/TODO.md',
   },
   {
     constantes: ['PASS', 'PMSS', 'CSG_ABATTEMENT_PLAFOND'],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier: "Plafond de la sécurité sociale de l'année suivante, fixé par arrêté en décembre.",
-    source: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds.html',
+    source: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html',
   },
   {
     constantes: ['SMIC_HORAIRE', 'SMIC_MENSUEL', 'BRUT_PAR_TRIMESTRE'],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier:
       'Revalorisation du Smic au 1ᵉʳ janvier, ou en cours d’année si l’inflation la déclenche. Le Smic horaire au 1ᵉʳ janvier sert aux trimestres, le Smic mensuel en vigueur aux suggestions de salaire.',
     source: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/montant-smic.html',
   },
   {
-    constantes: ['RGDU_APPLICABLE_AU_PRESIDENT', 'COTISATIONS', 'AT_MP_DEFAUT'],
-    valableJusquau: '2026-12-31',
+    constantes: ['COTISATIONS'],
+    valableJusquau: '2027-12-31',
     aVerifier:
       'Taux de cotisations Urssaf et Agirc-Arrco au 1ᵉʳ janvier, après la loi de financement de la sécurité sociale.',
+    source:
+      'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html',
+  },
+  {
+    constantes: ['RGDU_APPLICABLE_AU_PRESIDENT', 'AT_MP_DEFAUT'],
+    valableJusquau: '2027-03-31',
+    aVerifier:
+      "Exclusion du mandataire social de la réduction générale, et taux accidents du travail d'une activité de bureau.",
     source:
       'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html',
   },
@@ -544,7 +557,7 @@ export const VALIDITE_PARAMETRES: Validite[] = [
       'CRDS',
       'CSG_CRDS_EPARGNE_SALARIALE',
     ],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier: "Taux et assiette de la CSG-CRDS sur les revenus d'activité, dans la LFSS.",
     source: 'https://boss.gouv.fr/portail/accueil/regles-dassujettissement/assiette-generale.html',
   },
@@ -559,21 +572,21 @@ export const VALIDITE_PARAMETRES: Validite[] = [
       'CI_SAP_PLAFOND_INVALIDITE',
       'PLAFONNEMENT_GLOBAL_NICHES',
     ],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier:
       "Taux et plafonds du crédit d'impôt emploi à domicile, et plafonnement global des niches fiscales, dans la loi de finances.",
     source: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12',
   },
   {
     constantes: ['PLAFOND_AIDE_SERVICES_PERSONNE'],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-03-31',
     aVerifier: "Plafond annuel de l'aide aux services à la personne (CESU préfinancé), revalorisé par arrêté en fin d'année.",
     source:
       'https://www.servicesalapersonne.gouv.fr/tout-savoir-sur-les-services-la-personne/les-avantages-du-cesu-prefinance',
   },
   {
     constantes: ['PER_PLAFOND_MINIMUM', 'PER_PLAFOND_MAXIMUM', 'PER_TAUX_PLAFOND'],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier:
       "Plafond de déduction de l'épargne retraite (10 % des revenus d'activité, bornes de 10 % et 80 % du Pass de l'année précédente) et règles de report des plafonds non utilisés.",
     source: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F34982',
@@ -586,17 +599,18 @@ export const VALIDITE_PARAMETRES: Validite[] = [
       'CFE_REDUCTION_ANNEE_SUIVANT_CREATION',
       'CFE_TAXE_ADDITIONNELLE_CCI',
       'CFE_FRAIS_GESTION',
+      'CFE_FRAIS_GESTION_CCI',
     ],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-03-31',
     aVerifier:
       'Tranches de base minimum de CFE (revalorisées chaque année), seuil d’exonération, taxe additionnelle CCI et frais de gestion.',
     source: 'https://entreprendre.service-public.gouv.fr/vosdroits/F23547',
   },
   {
     constantes: ['IS_SEUIL_TAUX_REDUIT', 'IS_TAUX_REDUIT', 'IS_TAUX_NORMAL'],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier: "Taux et seuil de l'impôt sur les sociétés dans la loi de finances.",
-    source: 'https://entreprendre.service-public.gouv.fr/vosdroits/F23575',
+    source: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046868562',
   },
   {
     constantes: [
@@ -610,10 +624,10 @@ export const VALIDITE_PARAMETRES: Validite[] = [
       'PLAFOND_DEMI_PART',
       'PAS_ARRONDI',
     ],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier:
       "Barème de l'impôt sur le revenu, décote, plafond du quotient familial et déduction de 10 % votés dans la loi de finances suivante.",
-    source: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419',
+    source: 'https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte',
   },
   {
     constantes: [
@@ -622,7 +636,7 @@ export const VALIDITE_PARAMETRES: Validite[] = [
       'CEHR_SEUIL_CELIBATAIRE',
       'CEHR_SEUIL_COUPLE',
     ],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier:
       'Seuils de dispense de l’acompte de 12,8 % (CGI, art. 242 quater) et de la contribution exceptionnelle sur les hauts revenus (CGI, art. 223 sexies).',
     source: 'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577',
@@ -635,7 +649,7 @@ export const VALIDITE_PARAMETRES: Validite[] = [
       'ABATTEMENT_DIVIDENDES',
       'CSG_DEDUCTIBLE_DIVIDENDES',
     ],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier:
       'Flat tax, prélèvements sociaux sur les revenus du capital et abattement de 40 % : loi de finances et LFSS.',
     source: 'https://entreprendre.service-public.gouv.fr/actualites/A18796',
@@ -649,16 +663,16 @@ export const VALIDITE_PARAMETRES: Validite[] = [
       'CA_MENSUEL_PAR_DEFAUT',
       'FRAIS_MENSUELS_PAR_DEFAUT',
     ],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-03-31',
     aVerifier: 'Tarif journalier moyen du baromètre public de l’année suivante.',
     source: 'https://www.malt.fr/t/barometre-tarifs/tech/',
   },
   {
     constantes: ['SALAIRE_REFERENCE_AGIRC_ARRCO', 'TAUX_POINTS_T1', 'TAUX_POINTS_T2'],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-03-31',
     aVerifier: "Valeur d'achat du point (salaire de référence) Agirc-Arrco de l'année suivante.",
     source:
-      'https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes-1/valeur-d-achat-du-point-agirc-arrco.html',
+      'https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes/valeur-d-achat-du-point-agirc-arrco.html',
   },
   {
     constantes: [
@@ -666,7 +680,7 @@ export const VALIDITE_PARAMETRES: Validite[] = [
       'RETRAITE_BASE_MEILLEURES_ANNEES',
       'PRELEVEMENTS_SOCIAUX_PENSION',
     ],
-    valableJusquau: '2026-12-31',
+    valableJusquau: '2027-12-31',
     aVerifier:
       'Calcul de la pension de base (taux plein, 25 meilleures années) et taux normal des prélèvements sociaux sur les pensions.',
     source: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F21552',

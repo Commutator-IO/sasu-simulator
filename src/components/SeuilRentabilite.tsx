@@ -1,7 +1,7 @@
 import { eur } from '../lib/format';
 import { Segments } from './Champs';
 import type { Seuil } from '../lib/rentabilite';
-import * as P from '../lib/parametres2026';
+import * as P from '../lib/parametres2027';
 
 /**
  * How much the company has to invoice for the president to live on it.

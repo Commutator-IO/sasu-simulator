@@ -1,4 +1,4 @@
-import * as P from '../lib/parametres2026';
+import * as P from '../lib/parametres2027';
 
 /**
  * The "rates up to date" badge, which only says so while every parameter is

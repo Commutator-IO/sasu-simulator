@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Montant, Segments } from './Champs';
 import { calculerCfe, type HypothesesCfe } from '../lib/cfe';
 import { eur, tauxPct } from '../lib/format';
-import * as P from '../lib/parametres2026';
+import * as P from '../lib/parametres2027';
 
 const LIEN_TAUX = 'https://entreprendre.service-public.gouv.fr/vosdroits/R66389';
 

@@ -18,7 +18,7 @@ import {
 } from './lib/arbitrage';
 import { litStockage, sauvegarderRecherche, CLE_ARBITRAGE } from './lib/persistance';
 import { minifier, rechercheCourante } from './lib/compact';
-import * as P from './lib/parametres2026';
+import * as P from './lib/parametres2027';
 
 export default function App() {
   // Initial state comes from the URL: a shared link must reopen exactly the
@@ -427,7 +427,7 @@ export default function App() {
                       label="Plafond de déduction disponible"
                       valeur={base.plafondPER}
                       onChange={(v) => maj('plafondPER', v)}
-                      hint={`Le montant indiqué sur votre avis d'impôt, plafonds non utilisés compris. ${eur(P.PER_PLAFOND_MINIMUM)} au minimum en 2026. Votre rémunération de cette année vous ouvrira ${eur(r.plafondPERAnneeSuivante)} pour l'an prochain.`}
+                      hint={`Le montant indiqué sur votre avis d'impôt, plafonds non utilisés compris. ${eur(P.PER_PLAFOND_MINIMUM)} au minimum en 2027. Votre rémunération de cette année vous ouvrira ${eur(r.plafondPERAnneeSuivante)} pour l'an prochain.`}
                     />
                     <Montant
                       label="Épargne salariale et chèques-vacances"

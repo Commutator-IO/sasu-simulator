@@ -15,7 +15,7 @@ import { decomposerTjm, netEnPocheSalaire, seuilRentabilite } from './lib/rentab
 import { DEFAUTS_PROJECTION, calculerProjection, reprojeter } from './lib/projection';
 import { DEFAUTS_ACOMPTES, calculerAcomptes, isExercice } from './lib/acomptes';
 import { eur } from './lib/format';
-import * as P from './lib/parametres2026';
+import * as P from './lib/parametres2027';
 
 /**
  * Waitlist page for the planned MCP server.

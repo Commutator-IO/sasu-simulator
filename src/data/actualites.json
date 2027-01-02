@@ -5,6 +5,19 @@
   ],
   "entrees": [
     {
+      "date": "2027-01-01",
+      "quand": "1ᵉʳ janvier 2027",
+      "categorie": "fiscal",
+      "titre": "Les paramètres changent pour 2027",
+      "detail": "Le plafond de la sécurité sociale passe à 48 900 €, la cotisation maladie patronale à 12,93 % et le Smic est à 12,51 € de l'heure depuis le 1ᵉʳ décembre. La loi de finances revalorise le barème de l'impôt sur les revenus 2026 de 2,2 %.",
+      "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15386",
+      "hote": "service-public.gouv.fr",
+      "themes": [
+        "salaire",
+        "impots"
+      ]
+    },
+    {
       "date": "2026-11-01",
       "quand": "1ᵉʳ novembre 2026",
       "categorie": "fiscal",
@@ -98,14 +111,14 @@
       "categorie": "fiscal",
       "titre": "Plafond de la sécurité sociale et barèmes Agirc-Arrco 2026",
       "detail": "Le Pass fixe les tranches de cotisation, et les barèmes Agirc-Arrco la retraite complémentaire : T1 7,87 %, T2 21,59 %, CEG 2,15 % et 2,70 %, CET 0,35 %, répartis à 60 % employeur et 40 % salarié. Ce sont ces seuils qui créent les coudes de la courbe salaire / net en poche.",
-      "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds.html",
+      "url": "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds-securite-sociale.html",
       "hote": "urssaf.fr",
       "themes": [
         "salaire"
       ]
     }
   ],
-  "misAJourLe": "2026-11-02",
+  "misAJourLe": "2027-01-02",
   "calendrier": [
     {
       "quand": "Chaque mois, le 15",

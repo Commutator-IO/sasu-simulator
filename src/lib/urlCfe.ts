@@ -1,4 +1,5 @@
 import { DEFAUTS_CFE, type HypothesesCfe } from './cfe';
+import * as P from './parametres2027';
 import { arrondi, booleen, MAX_MONTANT, nombre } from './url';
 
 /**
@@ -34,7 +35,10 @@ export function decoderCfe(recherche: string, defauts: HypothesesCfe = DEFAUTS_C
   const p = new URLSearchParams(recherche);
   return {
     chiffreAffaires: nombre(p.get(CLES.chiffreAffaires), defauts.chiffreAffaires, 0, MAX_MONTANT),
-    anneeCreation: nombre(p.get(CLES.anneeCreation), defauts.anneeCreation, 1900, 2100),
+    // Every creation two years back or more is taxed alike, at the full rate. A
+    // link or a saved state from an earlier year is brought to that oldest
+    // choice: left as is, its three computed years would all be in the past.
+    anneeCreation: nombre(p.get(CLES.anneeCreation), defauts.anneeCreation, P.ANNEE - 2, P.ANNEE),
     baseCommune: nombre(p.get(CLES.baseCommune), defauts.baseCommune, 0, MAX_MONTANT),
     tauxCommune: nombre(p.get(CLES.tauxCommune), defauts.tauxCommune, 0, 100, 2),
     ressortissantCci: booleen(p.get(CLES.ressortissantCci), defauts.ressortissantCci),
