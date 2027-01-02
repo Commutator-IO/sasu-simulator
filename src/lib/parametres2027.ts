@@ -608,9 +608,9 @@ export const VALIDITE_PARAMETRES: Validite[] = [
   },
   {
     constantes: ['IS_SEUIL_TAUX_REDUIT', 'IS_TAUX_REDUIT', 'IS_TAUX_NORMAL'],
-    valableJusquau: '2027-03-31',
+    valableJusquau: '2027-12-31',
     aVerifier: "Taux et seuil de l'impôt sur les sociétés dans la loi de finances.",
-    source: 'https://entreprendre.service-public.gouv.fr/vosdroits/F23575',
+    source: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046868562',
   },
   {
     constantes: [

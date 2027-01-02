@@ -118,7 +118,7 @@ const SOURCES = [
 ];
 
 const HYPOTHESES = [
-  "Certaines valeurs 2027 ne sont pas encore publiées ou confirmées : le plafond du CESU préfinancé et le prix d'achat du point Agirc-Arrco restent ceux de 2026, et l'impôt sur les sociétés est supposé inchangé.",
+  "Certaines valeurs 2027 ne sont pas encore publiées ou confirmées : le plafond du CESU préfinancé et le prix d'achat du point Agirc-Arrco restent ceux de 2026,.",
   "La retraite de base est calculée sur les 25 meilleures années ; les 24 ou 23 années retenues pour certains parents ne sont pas modélisées.",
   "Le président est affilié au régime général en qualité d'assimilé salarié, sans contrat de travail : il ne cotise ni à l'assurance chômage ni à l'AGS, et ne bénéficie pas de la réduction générale dégressive unique.",
   "Sa rémunération est traitée comme celle d'un cadre : Apec et CET sont retenues.",

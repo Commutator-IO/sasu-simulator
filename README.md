@@ -190,7 +190,7 @@ générale dégressive unique qui remplace la réduction Fillon au 1ᵉʳ janvie
 les taux maladie et allocations familiales s'appliquent donc à leur niveau de
 droit commun quelle que soit la rémunération.
 
-L'impôt sur les sociétés, le plafond du CESU préfinancé, la CFE, le taux
+Le plafond du CESU préfinancé, la CFE, le taux
 accidents du travail et le prix d'achat du point Agirc-Arrco n'ont
 pas pu être confirmés sur un texte officiel pour 2027 : leur date de validité
 est fixée au 31 mars 2027, pour que la veille les réclame.
