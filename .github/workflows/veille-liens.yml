@@ -1,0 +1,56 @@
+name: Veille des liens des sources
+
+# A parameter can be valid while the page that backs it has moved, and the
+# parameter watch reads dates only. Once a month this requests every cited URL
+# and opens (or updates) an issue naming the pages the server says are gone.
+# Only 404 and 410 fail: refusals of automated requests prove nothing.
+#
+# Requires: Settings > Actions > General > Workflow permissions allowing issues
+# to be written (granted below through `permissions`).
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  liens:
+    name: Vérifier les liens des sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Vérifier les liens
+        id: liens
+        continue-on-error: true
+        run: node scripts/verifier-liens.mjs 2>&1 | tee liens.txt; exit "${PIPESTATUS[0]}"
+
+      - name: Ouvrir ou mettre à jour l'issue
+        if: steps.liens.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITRE="Liens de sources morts"
+          {
+            echo "La vérification mensuelle a trouvé des liens de sources qui répondent « page introuvable »."
+            echo
+            echo '```'
+            grep -E "^Lien mort" liens.txt
+            echo '```'
+            echo
+            echo "Retrouver la nouvelle adresse du document, puis la corriger dans le fichier cité (\`src/components/Sources.tsx\`, \`src/lib/parametres2027.ts\`…)."
+          } > liens.md
+          NUMERO=$(gh issue list --state open --search "$TITRE in:title" --json number --jq '.[0].number')
+          if [ -n "$NUMERO" ]; then
+            gh issue comment "$NUMERO" --body-file liens.md
+          else
+            gh issue create --title "$TITRE" --body-file liens.md
+          fi
+          exit 1

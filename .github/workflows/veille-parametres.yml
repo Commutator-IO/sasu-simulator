@@ -37,35 +37,6 @@ jobs:
         continue-on-error: true
         run: npx vitest run src/lib/parametres2027.test.ts 2>&1 | tee resultat.txt; exit "${PIPESTATUS[0]}"
 
-      # A parameter can be valid while the page that backs it has moved. Only
-      # 404 and 410 fail: refusals of automated requests prove nothing.
-      - name: Vérifier les liens des sources
-        id: liens
-        continue-on-error: true
-        run: node scripts/verifier-liens.mjs 2>&1 | tee liens.txt; exit "${PIPESTATUS[0]}"
-
-      - name: Ouvrir ou mettre à jour l'issue des liens morts
-        if: steps.liens.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TITRE="Liens de sources morts"
-          {
-            echo "La vérification quotidienne a trouvé des liens de sources qui répondent « page introuvable »."
-            echo
-            echo '```'
-            grep -E "^Lien mort" liens.txt
-            echo '```'
-            echo
-            echo "Retrouver la nouvelle adresse du document, puis la corriger dans le fichier cité (\`src/components/Sources.tsx\`, \`src/lib/parametres2026.ts\`…)."
-          } > liens.md
-          NUMERO=$(gh issue list --state open --search "$TITRE in:title" --json number --jq '.[0].number')
-          if [ -n "$NUMERO" ]; then
-            gh issue comment "$NUMERO" --body-file liens.md
-          else
-            gh issue create --title "$TITRE" --body-file liens.md
-          fi
-
       - name: Ouvrir ou mettre à jour l'issue
         if: steps.tests.outcome == 'failure'
         env:
@@ -88,7 +59,3 @@ jobs:
             gh issue create --title "$TITRE" --body-file corps.md
           fi
           exit 1
-
-      - name: Échouer si un contrôle a échoué
-        if: steps.tests.outcome == 'failure' || steps.liens.outcome == 'failure'
-        run: exit 1

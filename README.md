@@ -208,7 +208,7 @@ et un paramètre ajouté sans date fait lui aussi échouer la suite.
 - **Chaque matin**, le workflow `Veille des paramètres fiscaux` lance ces tests
   et ouvre une issue « Paramètres fiscaux périmés » qui nomme le paramètre et
   le texte à relire. Le déploiement échoue aussi tant que rien n'est corrigé.
-- **Les liens des sources** sont aussi contrôlés chaque matin
+- **Les liens des sources** sont contrôlés le 1ᵉʳ de chaque mois
   (`scripts/verifier-liens.mjs`) : une page « introuvable » (404 ou 410) ouvre
   une issue « Liens de sources morts ». Les refus automatiques (403), les
   erreurs réseau et les serveurs au certificat incomplet sont listés comme non
