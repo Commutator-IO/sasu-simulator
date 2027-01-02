@@ -23,7 +23,7 @@ import {
 import { litStockage, sauvegarderRecherche, CLE_PROJECTION } from './lib/persistance';
 import { minifier, rechercheCourante } from './lib/compact';
 import { LienSignaler } from './components/LienSignaler';
-import * as P from './lib/parametres2026';
+import * as P from './lib/parametres2027';
 
 export default function PageProjection() {
   // Initial state comes from the URL: a shared link must reopen exactly the

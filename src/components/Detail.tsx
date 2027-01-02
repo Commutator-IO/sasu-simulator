@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { eur, tauxPct } from '../lib/format';
 import type { Resultat } from '../lib/simulation';
-import * as P from '../lib/parametres2026';
+import * as P from '../lib/parametres2027';
 
 function Ligne({
   label,

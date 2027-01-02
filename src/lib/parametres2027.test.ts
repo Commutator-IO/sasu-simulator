@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import * as P from './parametres2026';
-
-declare const process: { env: Record<string, string | undefined> };
+import * as P from './parametres2027';
 
 /** Every exported parameter: values, not types, functions or the registry. */
 const PARAMETRES = Object.entries(P)
@@ -29,15 +27,16 @@ describe('validité des paramètres', () => {
   });
 
   it('repère les paramètres périmés à une date donnée', () => {
-    expect(P.parametresPerimes('2026-12-31')).toEqual([]);
-    // On 1 January the 2026 texts lapse, but the point value, revalued every
-    // 1 November, holds until the next revaluation.
-    const apres = P.parametresPerimes('2027-01-01').flatMap((v) => v.constantes);
-    expect(apres).toContain('PASS');
-    expect(apres).not.toContain('VALEUR_POINT_AGIRC_ARRCO');
-    expect(P.parametresPerimes('2027-11-01').flatMap((v) => v.constantes)).toContain(
-      'VALEUR_POINT_AGIRC_ARRCO',
-    );
+    expect(P.parametresPerimes('2027-03-31')).toEqual([]);
+    // Values not yet confirmed on an official text lapse first, on 1 April.
+    const avril = P.parametresPerimes('2027-04-01').flatMap((v) => v.constantes);
+    expect(avril).toContain('PLAFOND_AIDE_SERVICES_PERSONNE');
+    expect(avril).not.toContain('PASS');
+    // The point value, revalued every 1 November, lapses before the year ends.
+    const novembre = P.parametresPerimes('2027-11-01').flatMap((v) => v.constantes);
+    expect(novembre).toContain('VALEUR_POINT_AGIRC_ARRCO');
+    expect(novembre).not.toContain('PASS');
+    expect(P.parametresPerimes('2028-01-01').flatMap((v) => v.constantes)).toContain('PASS');
     // A convention never goes stale.
     expect(
       P.parametresPerimes('2100-01-01').flatMap((v) => v.constantes),
@@ -50,10 +49,8 @@ describe('validité des paramètres', () => {
   });
 });
 
-// The clock-dependent check runs only in the dedicated parameter-watch workflow.
-describe.runIf(process.env.CHECK_PARAMETRES_EXPIRATION === '1')(
-  `paramètres en vigueur au ${P.aujourdhuiAParis()}`,
-  () => {
+// The clock-dependent check: CI goes red the day a parameter expires.
+describe(`paramètres en vigueur au ${P.aujourdhuiAParis()}`, () => {
   const jour = P.aujourdhuiAParis();
   for (const v of P.VALIDITE_PARAMETRES.filter((e) => e.valableJusquau !== null)) {
     it(`${v.constantes.join(', ')} — valable jusqu'au ${v.valableJusquau}`, () => {
@@ -64,5 +61,4 @@ describe.runIf(process.env.CHECK_PARAMETRES_EXPIRATION === '1')(
       ).toBe(true);
     });
   }
-  },
-);
+});

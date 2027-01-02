@@ -7,7 +7,7 @@ import {
   seuilRentabilite,
 } from './rentabilite';
 import { balayer } from './simulation';
-import * as P from './parametres2026';
+import * as P from './parametres2027';
 
 const base = { ...DEFAUTS_ARBITRAGE };
 const meilleurNet = (resultat: number) =>

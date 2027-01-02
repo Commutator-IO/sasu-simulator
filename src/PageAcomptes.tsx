@@ -27,7 +27,7 @@ import { LienSignaler } from './components/LienSignaler';
 import { SectionCfe } from './components/SectionCfe';
 import { DEFAUTS_CFE, type HypothesesCfe } from './lib/cfe';
 import { decoderCfe, fusionnerCfe } from './lib/urlCfe';
-import * as P from './lib/parametres2026';
+import * as P from './lib/parametres2027';
 
 export default function PageAcomptes() {
   // Initial state comes from the URL: a shared link must reopen exactly the

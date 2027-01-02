@@ -1,4 +1,4 @@
-import * as P from './parametres2026';
+import * as P from './parametres2027';
 
 /**
  * Cotisation foncière des entreprises for a company with no premises of its
@@ -88,7 +88,8 @@ export function calculerCfe(h: HypothesesCfe): ResultatCfe {
       ecart === 1 ? baseRetenue * (1 - P.CFE_REDUCTION_ANNEE_SUIVANT_CREATION) : baseRetenue;
     const cfe = base * taux;
     const taxeAdditionnelle = h.ressortissantCci ? base * P.CFE_TAXE_ADDITIONNELLE_CCI : 0;
-    const fraisGestion = (cfe + taxeAdditionnelle) * P.CFE_FRAIS_GESTION;
+    const fraisGestion =
+      cfe * P.CFE_FRAIS_GESTION + taxeAdditionnelle * P.CFE_FRAIS_GESTION_CCI;
     return {
       annee,
       exoneration: null,

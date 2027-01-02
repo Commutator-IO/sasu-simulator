@@ -8,7 +8,7 @@ import { eur, pct } from './lib/format';
 import { calculerSynthese } from './lib/synthese';
 import { lienPartageSynthese } from './lib/urlSynthese';
 import { rechercheCourante } from './lib/compact';
-import * as P from './lib/parametres2026';
+import * as P from './lib/parametres2027';
 
 export default function PageSynthese() {
   const recherche = rechercheCourante();

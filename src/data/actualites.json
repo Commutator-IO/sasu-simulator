@@ -5,6 +5,19 @@
   ],
   "entrees": [
     {
+      "date": "2027-01-01",
+      "quand": "1ᵉʳ janvier 2027",
+      "categorie": "fiscal",
+      "titre": "Les paramètres changent pour 2027",
+      "detail": "Le plafond de la sécurité sociale passe à 48 900 €, la cotisation maladie patronale à 12,93 % et le Smic est à 12,51 € de l'heure depuis le 1ᵉʳ décembre. La loi de finances revalorise le barème de l'impôt sur les revenus 2026 de 2,2 %.",
+      "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15386",
+      "hote": "service-public.gouv.fr",
+      "themes": [
+        "salaire",
+        "impots"
+      ]
+    },
+    {
       "date": "2026-11-01",
       "quand": "1ᵉʳ novembre 2026",
       "categorie": "fiscal",
@@ -105,7 +118,7 @@
       ]
     }
   ],
-  "misAJourLe": "2026-11-02",
+  "misAJourLe": "2027-01-02",
   "calendrier": [
     {
       "quand": "Chaque mois, le 15",

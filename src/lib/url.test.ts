@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { decoderEtat, encoderEtat, type EtatPartage } from './url';
 import { brutMaxPourBudget, coutEmployeur } from './simulation';
-import * as P from './parametres2026';
+import * as P from './parametres2027';
 
 const DEFAUTS: EtatPartage = {
   base: {

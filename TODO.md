@@ -81,7 +81,7 @@ paramètres » du README.
 | Avril – juin | Barème IR définitif et campagne déclarative |
 
 **Passage à 2027.** Ne toucher qu'à
-[src/lib/parametres2026.ts](src/lib/parametres2026.ts), puis renommer le
+[src/lib/parametres2027.ts](src/lib/parametres2027.ts), puis renommer le
 fichier. C'est la contrainte d'architecture à préserver : si un taux se met à
 vivre ailleurs, la veille devient ingérable.
 

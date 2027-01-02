@@ -1,10 +1,10 @@
-import * as P from '../lib/parametres2026';
+import * as P from '../lib/parametres2027';
 import { eur, tauxPct } from '../lib/format';
 import { DEPOT, LIEN_ISSUES, lienNouvelleIssue } from '../lib/depot';
 
 const SOURCES = [
   {
-    titre: 'Plafond de la sécurité sociale 2026',
+    titre: 'Plafond de la sécurité sociale 2027',
     detail: `Pass ${eur(P.PASS)} par an, ${eur(P.PMSS)} par mois.`,
     url: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/plafonds.html',
     hote: 'urssaf.fr',
@@ -12,19 +12,19 @@ const SOURCES = [
   {
     titre: 'Taux de cotisations du régime général',
     detail:
-      'Maladie 13 %, allocations familiales 5,25 %, vieillesse 8,55 % + 2,11 % patronal. La réduction de taux disparaît au 1ᵉʳ janvier 2026 au profit de la RGDU, dont les mandataires sociaux sont exclus.',
+      'Maladie 12,93 %, allocations familiales 5,25 %, vieillesse 8,55 % + 2,11 % patronal. La réduction de taux disparaît au 1ᵉʳ janvier 2026 au profit de la RGDU, dont les mandataires sociaux sont exclus.',
     url: 'https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html',
     hote: 'urssaf.fr',
   },
   {
-    titre: 'Cotisations Agirc-Arrco 2026',
+    titre: 'Cotisations Agirc-Arrco 2027',
     detail:
       'T1 7,87 % et T2 21,59 %, CEG 2,15 % et 2,70 %, CET 0,35 %, répartis à 60 % employeur et 40 % salarié.',
-    url: 'https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes-1/cotisations-au-regime-agirc-arrco-en-2026.html',
+    url: 'https://reglementation.agirc-arrco.fr/home/baremes/listes-area/baremes/cotisations-au-regime-agirc-arrco-en-2027.html',
     hote: 'agirc-arrco.fr',
   },
   {
-    titre: "Barème de l'impôt sur les revenus 2026",
+    titre: "Barème de l'impôt sur le revenu (revenus 2026)",
     detail:
       'Revenus 2026, tranches revalorisées de 2,2 % par la loi de finances du 30 décembre 2026 : 0 %, 11 %, 30 %, 41 % et 45 %.',
     url: 'https://www.legifrance.gouv.fr/eli/loi/2026/12/30/2026-1330/jo/texte',
@@ -91,7 +91,7 @@ const SOURCES = [
   },
   {
     titre: 'Plafond de déduction du PER individuel',
-    detail: `10 % des revenus d'activité de l'année précédente nets de frais professionnels, entre ${eur(P.PER_PLAFOND_MINIMUM)} et ${eur(P.PER_PLAFOND_MAXIMUM)} en 2026, majoré des plafonds non utilisés des années précédentes : le total figure sur l'avis d'impôt.`,
+    detail: `10 % des revenus d'activité de l'année précédente nets de frais professionnels, entre ${eur(P.PER_PLAFOND_MINIMUM)} et ${eur(P.PER_PLAFOND_MAXIMUM)} en 2027, majoré des plafonds non utilisés des années précédentes : le total figure sur l'avis d'impôt.`,
     url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F34982',
     hote: 'service-public.gouv.fr',
   },
@@ -104,7 +104,7 @@ const SOURCES = [
   },
   {
     titre: 'CESU préfinancé pour un président sans salarié',
-    detail: `Aide aux services à la personne exonérée de cotisations, de CSG et d'impôt jusqu'à ${eur(P.PLAFOND_AIDE_SERVICES_PERSONNE)} par an en 2026. Dans une société sans salarié, le président peut se l'allouer « sans autre condition » ; elle se déduit de la base du crédit d'impôt emploi à domicile.`,
+    detail: `Aide aux services à la personne exonérée de cotisations, de CSG et d'impôt jusqu'à ${eur(P.PLAFOND_AIDE_SERVICES_PERSONNE)} par an. Dans une société sans salarié, le président peut se l'allouer « sans autre condition » ; elle se déduit de la base du crédit d'impôt emploi à domicile.`,
     url: 'https://bofip.impots.gouv.fr/bofip/1022-PGP.html/identifiant%3DBOI-BIC-CHG-40-50-10-20170705',
     hote: 'bofip.impots.gouv.fr',
   },
@@ -118,6 +118,8 @@ const SOURCES = [
 ];
 
 const HYPOTHESES = [
+  "Certaines valeurs 2027 ne sont pas encore publiées ou confirmées : le plafond du CESU préfinancé et le prix d'achat du point Agirc-Arrco restent ceux de 2026, et l'impôt sur les sociétés est supposé inchangé.",
+  "La retraite de base est calculée sur les 25 meilleures années ; les 24 ou 23 années retenues pour certains parents ne sont pas modélisées.",
   "Le président est affilié au régime général en qualité d'assimilé salarié, sans contrat de travail : il ne cotise ni à l'assurance chômage ni à l'AGS, et ne bénéficie pas de la réduction générale dégressive unique.",
   "Sa rémunération est traitée comme celle d'un cadre : Apec et CET sont retenues.",
   "La rémunération d'un mandataire social sans contrat de travail est exclue de l'assiette de la taxe d'apprentissage et de la contribution à la formation professionnelle.",

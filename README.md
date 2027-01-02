@@ -1,6 +1,6 @@
 # SASU simulator
 
-Boîte à outils fiscale pour les SASU. Barèmes **2026**.
+Boîte à outils fiscale pour les SASU. Barèmes **2027**.
 
 | Outil | Page | Ce qu'il répond |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ empiler une entrée d'historique à chaque cran du curseur.
 
 | Fichier | Rôle |
 | --- | --- |
-| [src/lib/parametres2026.ts](src/lib/parametres2026.ts) | Tous les taux, plafonds et barèmes, avec leurs sources en commentaire. **Le seul fichier à toucher pour passer à 2027.** |
+| [src/lib/parametres2027.ts](src/lib/parametres2027.ts) | Tous les taux, plafonds et barèmes, avec leurs sources en commentaire. **Le seul fichier à toucher pour passer à 2027.** |
 | [src/lib/simulation.ts](src/lib/simulation.ts) | Moteur salaire / dividendes, sans dépendance ni React |
 | [src/lib/acomptes.ts](src/lib/acomptes.ts) | Moteur des acomptes d'IS, qui réutilise le calcul d'IS du premier |
 | [src/lib/*.test.ts](src/lib/) | Tests des moteurs |
@@ -166,23 +166,23 @@ net en poche + réserves + prélèvements
 Toute erreur d'assiette ou de double comptage casse cette égalité. Elle est
 vérifiée sous flat tax comme au barème, avec et sans autres revenus.
 
-## Paramètres 2026 retenus
+## Paramètres 2027 retenus
 
 | Paramètre | Valeur |
 | --- | --- |
-| Pass | 48 060 € par an, 4 005 € par mois |
-| Maladie (patronal) | 13 % |
+| Pass | 48 900 € par an, 4 075 € par mois |
+| Maladie (patronal) | 12,93 % |
 | Allocations familiales (patronal) | 5,25 % |
 | Vieillesse | 8,55 % + 2,11 % patronal, 6,90 % + 0,40 % salarial |
 | Agirc-Arrco | T1 7,87 %, T2 21,59 %, réparti 60 / 40 |
 | CEG / CET | 2,15 % et 2,70 % / 0,35 % |
 | CSG-CRDS | 9,70 % sur 98,25 % du brut, abattement plafonné à 4 Pass |
 | Impôt sur les sociétés | 15 % jusqu'à 42 500 €, 25 % au-delà |
-| Barème IR | 0 / 11 / 30 / 41 / 45 % — seuils 11 600, 29 579, 84 577, 181 917 € |
+| Barème IR (revenus 2026) | 0 / 11 / 30 / 41 / 45 % — seuils 11 855, 30 230, 86 438, 185 919 € |
 | Flat tax (PFU) | 12,8 % + 18,6 % = **31,4 %** |
 | CSG sur capital mobilier | 10,6 %, dont 6,8 points déductibles au barème |
 | Dispense de l'acompte de 12,8 % | RFR < 50 000 € seul, < 75 000 € en couple |
-| Smic | 11,88 € de l'heure au 1ᵉʳ janvier 2026 |
+| Smic | 12,51 € de l'heure au 1ᵉʳ janvier 2027 |
 
 Le président de SASU est un assimilé salarié **sans assurance chômage** et,
 n'étant pas titulaire d'un contrat de travail, il est exclu de la réduction
@@ -190,22 +190,24 @@ générale dégressive unique qui remplace la réduction Fillon au 1ᵉʳ janvie
 les taux maladie et allocations familiales s'appliquent donc à leur niveau de
 droit commun quelle que soit la rémunération.
 
+L'impôt sur les sociétés, le plafond du CESU préfinancé, la CFE, les taux de
+cotisation autres que la maladie et le prix d'achat du point Agirc-Arrco n'ont
+pas pu être confirmés sur un texte officiel pour 2027 : leur date de validité
+est fixée au 31 mars 2027, pour que la veille les réclame.
+
 Les sources sont listées en bas de page dans l'application, et référencées en
-commentaire dans `parametres2026.ts`.
+commentaire dans `parametres2027.ts`.
 
 ## Veille des paramètres
 
-Chaque paramètre de [src/lib/parametres2026.ts](src/lib/parametres2026.ts)
+Chaque paramètre de [src/lib/parametres2027.ts](src/lib/parametres2027.ts)
 appartient à une entrée de `VALIDITE_PARAMETRES`, avec une date de validité, le
-texte à relire et sa source. Un paramètre ajouté sans date fait échouer la
-suite.
+texte à relire et sa source. Les tests échouent dès qu'une date est dépassée,
+et un paramètre ajouté sans date fait lui aussi échouer la suite.
 
 - **Chaque matin**, le workflow `Veille des paramètres fiscaux` lance ces tests
-  avec `CHECK_PARAMETRES_EXPIRATION=1`
   et ouvre une issue « Paramètres fiscaux périmés » qui nomme le paramètre et
-  le texte à relire. Les tests horodatés restent opt-in hors de ce workflow,
-  afin que l'échec d'un paramètre périmé n'empêche pas un déploiement sans
-  mise à jour vérifiée.
+  le texte à relire. Le déploiement échoue aussi tant que rien n'est corrigé.
 - **Sur le site**, le badge « Barèmes à jour » devient « en cours de mise à
   jour » dès qu'un paramètre est périmé.
 - **La passe annuelle** : en novembre, la valeur du point Agirc-Arrco ; en

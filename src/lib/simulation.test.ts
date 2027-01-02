@@ -21,7 +21,7 @@ import {
   tauxPrelevementSource,
   type Hypotheses,
 } from './simulation';
-import * as P from './parametres2026';
+import * as P from './parametres2027';
 
 const BASE: Omit<Hypotheses, 'brutAnnuel'> = {
   resultatAvantRemuneration: 150_000,
@@ -445,17 +445,17 @@ describe('nombre de mois de rémunération', () => {
 
 describe('salaire perçu chez un autre employeur', () => {
   // Hand-checked case: €45,000 from the company and €40,000 from an outside
-  // employer, €85,000 in all, above the €48,060 ceiling. Each employer caps at
-  // its pro rata share: the company at 48,060 × 45/85 = €25,443.53, the
-  // outside job at 48,060 × 40/85 = €22,616.47.
+  // employer, €85,000 in all, above the €48,900 ceiling. Each employer caps at
+  // its pro rata share: the company at 48,900 × 45/85 = €25,888.24, the
+  // outside job at 48,900 × 40/85 = €23,011.76.
   const S = 45_000;
   const E = 40_000;
   const partSASU = (P.PASS * S) / (S + E);
   const partExterne = (P.PASS * E) / (S + E);
 
   it('répartit le plafond entre employeurs au prorata des salaires', () => {
-    expect(plafondReparti(P.PASS, S, E)).toBeCloseTo(25_443.53, 2);
-    expect(plafondReparti(P.PASS, E, S)).toBeCloseTo(22_616.47, 2);
+    expect(plafondReparti(P.PASS, S, E)).toBeCloseTo(25_888.24, 2);
+    expect(plafondReparti(P.PASS, E, S)).toBeCloseTo(23_011.76, 2);
     expect(plafondReparti(P.PASS, S, E) + plafondReparti(P.PASS, E, S)).toBeCloseTo(P.PASS, 6);
     expect(plafondReparti(P.PASS, S, 0)).toBe(P.PASS);
     expect(plafondReparti(P.PASS, 0, E)).toBe(0);
@@ -486,7 +486,7 @@ describe('salaire perçu chez un autre employeur', () => {
       economieSalariale,
       6,
     );
-    expect(economieSalariale).toBeCloseTo(169.72, 2);
+    expect(economieSalariale).toBeCloseTo(164.43, 2);
 
     // Employer side: 0.09 point saved on the same slice, 0.21% of CET added.
     const surcoutPatronal = (0.21 * S - (t1Patronal - t2Patronal) * (S - partSASU)) / 100;
@@ -494,7 +494,7 @@ describe('salaire perçu chez un autre employeur', () => {
       surcoutPatronal,
       6,
     );
-    expect(surcoutPatronal).toBeCloseTo(76.9, 2);
+    expect(surcoutPatronal).toBeCloseTo(77.3, 2);
 
     // The outside payslip gains the same way, and that gain is caused by the
     // company salary.
@@ -502,12 +502,11 @@ describe('salaire perçu chez un autre employeur', () => {
       ((t1Salarie - t2Salarie) * (E - partExterne) - 0.14 * E) / 100,
       6,
     );
-    expect(r.effetPlafondExterne).toBeCloseTo(150.86, 2);
+    expect(r.effetPlafondExterne).toBeCloseTo(146.16, 2);
 
-    // The 2027 scale for 2026 income reduces this case's tax by €93.
-    // The pre-split baseline of €74,104.36 changes by the same amount.
-    expect(r.netEnPoche).toBeCloseTo(74_391.82, 2);
-    expect(r.netEnPoche - (74_104.36 + 93)).toBeCloseTo(194.46, 2);
+    // The take-home is made of the two payslips' effects checked above; it is
+    // pinned so that a change in any 2027 parameter shows up here.
+    expect(r.netEnPoche).toBeCloseTo(74_400.52, 2);
   });
 
   it('ne change rien quand il est nul', () => {

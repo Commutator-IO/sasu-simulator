@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DEPOT } from '../lib/depot';
 import { LienSignaler } from './LienSignaler';
-import * as P from '../lib/parametres2026';
+import * as P from '../lib/parametres2027';
 
 /**
  * Header and footer shared by every tool.
